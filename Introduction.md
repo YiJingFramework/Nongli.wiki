@@ -53,7 +53,7 @@ Console.WriteLine(lunar.ToGregorian()); // 2023/2/5 8:00:00
 
 其中我们使用了 `LunarNian.FromGregorian(2023)` 以创建一个 `LunarNian` 。这里传入的 `2023` 以表示要获取的农历年年首位于公历 2023 年内，因为只靠干支是无法判断具体是哪一年的，于是就没法知道此年内月份的情况，更没有办法进行公历日期的转换。也就是说，其实农历年年首所在的公历年是会被切实记录的，可以通过 `LunarNian.Year` 和 `LunarDateTime.Year` 获取。阳历部分中也有类似的情况。
 
-同时，转换的结果是 `2023/2/5 8:00:00` ，这意味着它是使用时辰中间的时间作为小时数。同时，子时将会被认定为第二天，包括在 `LunarDateTime.FromGregorian` 中也是一样。
+同时，转换的结果是 `2023/2/5 8:00:00` ，这意味着它是使用时辰中间的时间作为小时数。同时，子时将会被认定为第二天，包括在 `LunarDateTime.FromGregorian` 中也是一样：
 
 ```csharp
 using YiJingFramework.Nongli.Lunar;
@@ -64,7 +64,7 @@ Console.WriteLine(lunar); // N:Guimao2023 Y:C07 R:12 S:Zi
 Console.WriteLine(lunar.ToGregorian()); // 2023/8/27 0:00:00
 ```
 
-在阳历部分中也有相同的情况，同时，阳历部分还涉及到交节换月。与大多数情况不同，为了和阴历部分保持一致，我们选择在交节当天换月，而不是交接时刻，如有需要，可以通过 `SolarYue.Jieling` 自行判断是否已经经过交节时刻：
+在阳历部分中也有相同的情况，同时，阳历部分还涉及到交节换月。与大多数情况不同，为了和阴历部分保持一致，我们选择在交节当天换月，而不是交节时刻。如有需要，可以通过 `SolarYue.Jieling` 自行判断是否还没有到交节时刻：
 
 ```csharp
 using YiJingFramework.Nongli.Solar;
