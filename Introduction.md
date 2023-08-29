@@ -11,26 +11,23 @@
 本包使用起来也比较简单，举例而言，要获取今日的农历日期：
 
 ```csharp
+using YiJingFramework.Nongli.Extensions;
 using YiJingFramework.Nongli.Lunar;
 using YiJingFramework.Nongli.Solar;
-using YiJingFramework.PrimitiveTypes;
 
 DateTime now = new DateTime(2023, 8, 26, 20, 44, 11);
 LunarDateTime lunar = LunarDateTime.FromGregorian(now);
 
-(Tiangan niangan, Dizhi nianzhi) = lunar.Nian;
-var n = $"{niangan:C}{nianzhi:C}年";
+var n = $"{lunar.Nian:C}年";
 var y = $"{(lunar.IsRunyue ? '闰' : '平')}{lunar.Yue}月";
 var r = $"{lunar.Ri}日";
 var s = $"{lunar.Shi:C}时";
 Console.WriteLine($"{n} {y} {r} {s}"); // 癸卯年 平7月 11日 戌时
+s = $"{lunar.YearInChinese()}年{lunar.YueInChinese()}月{lunar.RiInChinese()}日";
+Console.WriteLine(s); // 二〇二三年七月十一日
 
 SolarDateTime solar = SolarDateTime.FromGregorian(now);
-(niangan, nianzhi) = solar.Nian;
-var (yuegan, yuezhi) = solar.Yue;
-var (rigan, rizhi) = solar.Ri;
-var (shigan, shizhi) = solar.Shi;
-s = $"{niangan:C}{nianzhi:C} {yuegan:C}{yuezhi:C} {rigan:C}{rizhi:C} {shigan:C}{shizhi:C}";
+s = $"{solar.Nian:C} {solar.Yue:C} {solar.Ri:C} {solar.Shi:C}";
 Console.WriteLine(s); // 癸卯 庚申 丙辰 戊戌
 ```
 
