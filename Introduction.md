@@ -23,8 +23,8 @@ var y = $"{(lunar.IsRunyue ? '闰' : '平')}{lunar.Yue}月";
 var r = $"{lunar.Ri}日";
 var s = $"{lunar.Shi:C}时";
 Console.WriteLine($"{n} {y} {r} {s}"); // 癸卯年 平7月 11日 戌时
-s = $"{lunar.YearInChinese()}年{lunar.YueInChinese()}月{lunar.RiInChinese()}日";
-Console.WriteLine(s); // 二〇二三年七月十一日
+s = $"{lunar.YearInChinese()}年{lunar.YueInChinese()}月{lunar.RiInChinese()}";
+Console.WriteLine(s); // 二〇二三年七月十一
 
 SolarDateTime solar = SolarDateTime.FromGregorian(now);
 s = $"{solar.Nian:C} {solar.Yue:C} {solar.Ri:C} {solar.Shi:C}";
