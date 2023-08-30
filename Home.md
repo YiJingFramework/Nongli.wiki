@@ -12,4 +12,4 @@ Welcome to the `YiJingFramework.Nongli` wiki!
 
 Contents of the Wiki are listed in the sidebar.
 
-> Sorry but the English document is not in our planned currently.
+> Sorry but the English document is not in our plan currently because we are so poor at it. We will appreciate it if anyone can help us about that.

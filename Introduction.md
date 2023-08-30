@@ -42,7 +42,7 @@ using YiJingFramework.Nongli.Lunar;
 using YiJingFramework.PrimitiveTypes;
 
 LunarNian nian = LunarNian.FromGregorian(2023);
-LunarYue yue = nian.YueList[0];
+LunarYue yue = nian.Yues[0];
 LunarDateTime lunar = yue.GetDateTime(ri: 15, shi: Dizhi.Chen);
 Console.WriteLine(lunar); // N:Guimao2023 Y:C01 R:15 S:Chen
 Console.WriteLine(lunar.ToGregorian()); // 2023/2/5 8:00:00
@@ -83,7 +83,7 @@ Console.WriteLine(dateTime8723 < jieling); // True
 Console.WriteLine(dateTime8822 > jieling); // True
 ```
 
-此包中，暂时还没有提供直接明确的节气支持，但也可以通过 `SolarYue` 间接获取：
+最后，关于节气，此包中，暂时还没有提供直接明确的支持，但也可以通过 `SolarYue` 间接获取：
 
 ```csharp
 using YiJingFramework.Nongli.Solar;
@@ -97,7 +97,7 @@ static string GetJieqi(DateTime dateTime)
         "立冬", "小雪", "大雪", "冬至", "小寒", "大寒"
     };
     var solar = SolarDateTime.FromGregorian(dateTime);
-    var jieqiIndex = solar.SolarYue.YueIndexInNian * 2;
+    var jieqiIndex = solar.SolarYue.IndexInNian * 2;
     if (!solar.IsBeforeYueZhongqi)
         jieqiIndex++;
     return jieqiTable[jieqiIndex];
@@ -106,5 +106,3 @@ static string GetJieqi(DateTime dateTime)
 Console.WriteLine(GetJieqi(new DateTime(2023, 9, 22))); // 白露
 Console.WriteLine(GetJieqi(new DateTime(2023, 9, 23))); // 秋分
 ```
-
-大概此包的介绍就是这些。从上面一系列的例子里可以看出，目前此包对于根据特定格式进行字符串转换的功能还不太成熟，目前还在看有没有比较好的解决方案。
